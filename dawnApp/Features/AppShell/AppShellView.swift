@@ -49,7 +49,8 @@ struct AppShellView: View {
         }
 
         var body: some View {
-            HSplitView {
+            // Avoid HSplitView: its divider is an empty ~3pt gap on translucent windows.
+            HStack(spacing: 0) {
                 SidebarView(
                     content: SidebarContent(
                         contexts: store.contexts,
